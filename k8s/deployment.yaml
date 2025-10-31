@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pbl3-demo
+  labels:
+    app: pbl3-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pbl3-demo
+  template:
+    metadata:
+      labels:
+        app: pbl3-demo
+    spec:
+      containers:
+      - name: web
+        image: docker.io/<yourusername>/pbl3-demo:latest
+        ports:
+        - containerPort: 3000
